@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StoryCut Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Using system fonts: -apple-system, BlinkMacSystemFont, Segoe UI -->
+</head>
+<body>
+  <!-- ─── Custom Title Bar ──────────────────────────────────── -->
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-left">
+      <div class="app-logo">
+        <img src="assets/icon.png" alt="StoryCut Logo" style="width: 24px; height: 24px; border-radius: 4px;">
+      </div>
+      <span class="titlebar-title">StoryCut Manager</span>
+    </div>
+    <div class="titlebar-center">
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-section="renamer" id="tabRenamer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>Video Renamer</span>
+        </button>
+        <button class="nav-tab" data-section="merger" id="tabMerger">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+            <line x1="7" y1="2" x2="7" y2="22"/>
+            <line x1="17" y1="2" x2="17" y2="22"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+          </svg>
+          <span>Prompt Folder Merger</span>
+        </button>
+      </nav>
+    </div>
+    <div class="titlebar-right">
+      <button class="titlebar-btn" id="btnMinimize" title="Minimize">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect y="5" width="12" height="2" fill="currentColor"/></svg>
+      </button>
+      <button class="titlebar-btn" id="btnMaximize" title="Maximize">
+        <svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="titlebar-btn btn-close" id="btnClose" title="Close">
+        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ─── Main Content ──────────────────────────────────────── -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ═══ SECTION 1: VIDEO RENAMER ═══ -->
+    <section class="section active" id="sectionRenamer">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Video Renamer</h1>
+          <p class="section-subtitle">Rename your video files using titles from a text file</p>
+        </div>
+        <div class="header-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Batch Rename</span>
+        </div>
+      </div>
+
+      <!-- Input Cards -->
+      <div class="input-grid">
+        <div class="input-card" id="renamerFolderCard">
+          <div class="input-card-icon folder-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="input-card-content">
+            <h3>Video Folder</h3>
+            <p class="input-path" id="renamerFolderPath">No folder selected</p>
+          </div>
+          <button class="btn btn-outline" id="btnSelectRenamerFolder">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Browse
+          </button>
+        </div>
+
+        <div class="input-card" id="renamerTextCard">
+          <div class="input-card-icon file-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div class="input-card-content">
+            <h3>Title Text File</h3>
+            <p class="input-path" id="renamerTextPath">No file selected</p>
+          </div>
+          <button class="btn btn-outline" id="btnSelectRenamerText">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Browse
+          </button>
+        </div>
+      </div>
+
+      <!-- Options -->
+      <div class="options-bar">
+        <label class="toggle-option">
+          <input type="checkbox" id="renamerCleanToggle" checked>
+          <span class="toggle-switch"></span>
+          <span class="toggle-label">Clean folder after rename (remove subfolders, .txt, junk files)</span>
+        </label>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-bar">
+        <button class="btn btn-secondary" id="btnRenamerPreview" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Preview Changes
+        </button>
+        <button class="btn btn-primary" id="btnRenamerExecute" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Rename Videos
+        </button>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-section hidden" id="renamerProgress">
+        <div class="progress-header">
+          <span class="progress-label" id="renamerProgressLabel">Processing...</span>
+          <span class="progress-percent" id="renamerProgressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="renamerProgressBar" style="width: 0%"></div>
+        </div>
+        <p class="progress-detail" id="renamerProgressDetail"></p>
+      </div>
+
+      <!-- Results Table -->
+      <div class="results-section hidden" id="renamerResults">
+        <div class="results-header">
+          <h3>Rename Preview</h3>
+          <span class="results-count" id="renamerCount"></span>
+        </div>
+        <div class="results-table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Original Name</th>
+                <th></th>
+                <th>New Name</th>
+              </tr>
+            </thead>
+            <tbody id="renamerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Status Messages -->
+      <div class="status-section hidden" id="renamerStatus">
+        <div class="status-card" id="renamerStatusCard">
+          <div class="status-icon" id="renamerStatusIcon"></div>
+          <div>
+            <h4 id="renamerStatusTitle"></h4>
+            <p id="renamerStatusMessage"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SECTION 2: PROMPT FOLDER MERGER ═══ -->
+    <section class="section" id="sectionMerger">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Prompt Folder Merger</h1>
+          <p class="section-subtitle">Auto-detect stories, merge prompt clips, and organize videos</p>
+        </div>
+        <div class="header-badge badge-merger">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+          <span>Smart Merge</span>
+        </div>
+      </div>
+
+      <!-- FFmpeg Warning -->
+      <div class="ffmpeg-warning hidden" id="ffmpegWarning">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <div>
+          <strong>FFmpeg not found!</strong>
+          <p>FFmpeg is required for video merging. Please install FFmpeg and ensure it's in your system PATH.</p>
+        </div>
+      </div>
+
+      <!-- Input Cards -->
+      <div class="input-grid">
+        <div class="input-card" id="mergerFolderCard">
+          <div class="input-card-icon folder-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="input-card-content">
+            <h3>Main Folder</h3>
+            <p class="input-path" id="mergerFolderPath">No folder selected</p>
+          </div>
+          <button class="btn btn-outline" id="btnSelectMergerFolder">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Browse
+          </button>
+        </div>
+
+        <div class="input-card" id="mergerTextCard">
+          <div class="input-card-icon file-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <div class="input-card-content">
+            <h3>Prompt Text File</h3>
+            <p class="input-path" id="mergerTextPath">No file selected</p>
+          </div>
+          <button class="btn btn-outline" id="btnSelectMergerText">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Browse
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-bar">
+        <button class="btn btn-secondary" id="btnMergerScan" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Scan Projects
+        </button>
+        <button class="btn btn-secondary" id="btnMergerPreview" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Preview Matches
+        </button>
+        <button class="btn btn-primary" id="btnMergerStart" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Start Merge
+        </button>
+        <button class="btn btn-danger hidden" id="btnMergerStop">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+          Stop
+        </button>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions hidden" id="mergerQuickActions">
+        <button class="btn btn-ghost" id="btnMergerOpenFolder">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Open Folder
+        </button>
+        <button class="btn btn-ghost" id="btnMergerExportLog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Log
+        </button>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-section hidden" id="mergerProgress">
+        <div class="progress-header">
+          <span class="progress-label" id="mergerProgressLabel">Processing...</span>
+          <span class="progress-percent" id="mergerProgressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill merger-fill" id="mergerProgressBar" style="width: 0%"></div>
+        </div>
+        <p class="progress-detail" id="mergerProgressDetail"></p>
+      </div>
+
+      <!-- Scan Results -->
+      <div class="results-section hidden" id="mergerResults">
+        <div class="results-header">
+          <h3>Detected Stories</h3>
+          <span class="results-count" id="mergerCount"></span>
+        </div>
+        <div class="results-table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Story #</th>
+                <th>Folder</th>
+                <th>Title</th>
+                <th>Prompts</th>
+                <th>Output</th>
+              </tr>
+            </thead>
+            <tbody id="mergerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="status-section hidden" id="mergerStatus">
+        <div class="status-card" id="mergerStatusCard">
+          <div class="status-icon" id="mergerStatusIcon"></div>
+          <div>
+            <h4 id="mergerStatusTitle"></h4>
+            <p id="mergerStatusMessage"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Log -->
+      <div class="live-log hidden" id="mergerLiveLog">
+        <div class="live-log-header">
+          <span>Live Status</span>
+          <button class="btn btn-ghost btn-sm" id="btnClearLog">Clear</button>
+        </div>
+        <div class="live-log-content" id="mergerLogContent"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

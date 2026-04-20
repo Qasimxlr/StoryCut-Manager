@@ -1,0 +1,19 @@
+{
+  "name": "storycut-manager",
+  "version": "1.0.0",
+  "description": "Professional desktop tool for video renaming and prompt folder merging",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "keywords": ["electron", "video", "rename", "merge", "ffmpeg"],
+  "author": "StoryCut",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0"
+  },
+  "dependencies": {
+    "fluent-ffmpeg": "^2.1.2"
+  }
+}
